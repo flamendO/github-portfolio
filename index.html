@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paco Lardy‑Nugues — Portfolio</title>
+  <meta name="description" content="Portfolio de Paco Lardy‑Nugues : projets, expérience et contact." />
+  <meta property="og:title" content="Paco Lardy‑Nugues — Portfolio" />
+  <meta property="og:description" content="Projets, expérience et contact." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #121212;
+      --muted: #6b7280;
+      --card: #f7f7f7;
+      --accent: #3b82f6; /* change la couleur d'accent ici */
+      --radius: 16px;
+      --maxw: 920px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0c0f;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --card: #12151b;
+        --accent: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0 8px;
+      position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+      z-index: 10;
+    }
+    nav a { margin-left: 16px; font-weight: 500; color: var(--text); opacity: .8; }
+    nav a:hover { opacity: 1; }
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 18px; padding: 36px 0 18px;
+    }
+    .title { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; margin: 0; }
+    .subtitle { color: var(--muted); margin: 4px 0 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip { padding: 6px 10px; border-radius: 999px; background: var(--card); font-size: 14px; }
+    section { padding: 28px 0; }
+    .section-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
+    .grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px color-mix(in srgb, var(--text) 10%, transparent); }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .item { display: grid; gap: 4px; padding: 12px; border-radius: var(--radius); background: var(--card);
+            border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+    .muted { color: var(--muted); }
+    footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+
+    /* larges écrans */
+    @media (min-width: 860px) {
+      .hero { grid-template-columns: 1.25fr .75fr; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div><strong>Paco Lardy-Nugues</strong></div>
+      <nav>
+        <a href="#projets">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+        <h1 class="title">Ingénieur en mathématiques appliquées, Traitement du signal & imagerie</h1>
+        <p class="subtitle">
+        Alliant rigueur mathématique et créativité logicielle, je conçois des solutions
+        en traitement du signal et m’implique avec enthousiasme dans des projets concrets
+        à fort impact. Toujours prêt à relever de nouveaux défis techniques.
+        </p>
+        <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">C / C++</span>
+            <span class="chip">Matlab</span>
+            <span class="chip">Powershell / Bash</span>
+            <span class="chip">Git & CI/CD</span>
+        </div>
+        </div>
+
+        <div class="item">
+          <div class="muted">Actu</div>
+          <div>Disponible à partir de <strong>septembre 2025</strong>. Ouvert R&D signal / fusion de capteurs / imagerie.</div>
+          <div class="muted">CV : <a href="./assets/CV.pdf">télécharger</a> — GitHub : <a href="https://github.com/flamendO">flamendO</a></div>
+        </div>
+      </section>
+
+      <section id="projets">
+        <h2 class="section-title">Projets sélectionnés</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Analyse Biométrique des Ailes d'Abeilles</h3>
+            <p>Développement d’un algorithme de traitement d’image pour détecter 8 points caractéristiques sur les ailes d’abeilles, afin d’estimer leur appartenance à la sous-espèce abeille noire. Conception d’un outil simple d’utilisation pour les apiculteurs et export des résultats au format Excel.</p>
+            <div class="tags">
+              <span class="tag">Traitement image</span><span class="tag">Segmentation</span><span class="tag">Python</span>
+            </div>
+            <p><a href="https://github.com/flamendO/biometric_analysis_of_bees">Repo</a> · <a href="https://github.com/flamendO/biometric_analysis_of_bees/wiki/Page-Principale">Docs</a></p>
+          </article>
+
+        <article class="card">
+        <h3>TOBASHI — Remote Administration Tool éducatif</h3>
+        <p>Développement d’un outil Python permettant de gérer plusieurs connexions distantes,
+            transférer des fichiers et étendre les fonctionnalités via un serveur VPS ou local.
+            Conçu dans un cadre éducatif pour illustrer les concepts de réseau, de persistance
+            et d’administration à distance.</p>
+        <div class="tags">
+            <span class="tag">Python</span><span class="tag">Sockets</span><span class="tag">Réseaux</span><span class="tag">Cybersécurité</span>
+        </div>
+        <p><a href="https://github.com/flamendO/TOBASHI-">Repo</a></p>
+        </article>
+
+
+        <article class="card">
+        <h3>Python Assembler — Analyseur et parseur d’assembleur Python</h3>
+        <p>Projet académique visant à implémenter en C et Python un assembleur 
+            capable d’analyser, valider et parser des fichiers en langage assembleur Python 
+            à l’aide d’expressions régulières et de grammaires EBNF.</p>
+        <div class="tags">
+            <span class="tag">C</span><span class="tag">Python</span><span class="tag">Analyse syntaxique</span><span class="tag">EBNF</span>
+        </div>
+        <p><a href="https://github.com/flamendO/Python-Assembler">Repo</a></p>
+        </article>
+
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2 class="section-title">Expérience</h2>
+        <div class="row">
+        <div class="item">
+        <div><strong>Michelin</strong> — Stagiaire R&D (2025)</div>
+        <div class="muted">
+            Conception et validation de méthodes d’estimation d’attitude de véhicules 
+            à partir de données inertielles et GNSS, intégrées dans un environnement de simulation.
+        </div>
+        <ul class="muted" style="margin: 6px 0 0; padding-left: 18px;">
+            <li>Fusion de capteurs et traitement du signal</li>
+            <li>Filtres de Kalman, méthodes d’optimisation (descente de gradient, line search)</li>
+            <li>Validation sur simulations et données réelles</li>
+            <li>Développement logiciel pour ViGrade (CI/CD)</li>
+        </ul>
+        </div>
+
+        <div class="item">
+        <div><strong>Limagrain Europe</strong> — Stagiaire R&D (2024)</div>
+        <div class="muted">
+            Application de modèles de Machine Learning pour la détection de motifs liés au phénomène de verse
+            sur images aériennes acquises par drone dans le cadre d’essais de sélection variétale de maïs.
+        </div>
+        <ul class="muted" style="margin: 6px 0 0; padding-left: 18px;">
+            <li>Analyse et prétraitement d’images RGB et de cartes d’altitude (DSM) issues de relevés drones</li>
+            <li>Développement et entraînement de modèles de segmentation d’images</li>
+            <li>Évaluation et comparaison des performances avec métriques quantitatives et données de référence terrain</li>
+        </ul>
+        </div>
+
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="item">
+          <div>📧 flamendO@proton.me</div>
+          <div>🔗 <a href="https://github.com/flamendO">GitHub</a> · <a href="https://www.linkedin.com/in/paco-lardy-nugues-a92470253">LinkedIn</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="y"></span> Paco Lardy-Nugues
+    </footer>
+  </div>
+
+  <script>
+    // année dynamique
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
