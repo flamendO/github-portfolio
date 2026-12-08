@@ -1,214 +1,34 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Paco Lardy‑Nugues — Portfolio</title>
-  <meta name="description" content="Portfolio de Paco Lardy‑Nugues : projets, expérience et contact." />
-  <meta property="og:title" content="Paco Lardy‑Nugues — Portfolio" />
-  <meta property="og:description" content="Projets, expérience et contact." />
-  <meta property="og:type" content="website" />
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7"><title>Paco Lardy-Nugues · Ingénieur logiciel indépendant</title>
+  <meta name="description" content="Paco Lardy-Nugues, ingénieur indépendant Python et C++. Découvrez mes logiciels de traitement de mesures, de simulation et d’analyse d’images."><meta property="og:title" content="Paco Lardy-Nugues · Ingénieur logiciel indépendant">
+  <meta property="og:description" content="Paco Lardy-Nugues, ingénieur indépendant Python et C++. Découvrez mes logiciels de traitement de mesures, de simulation et d’analyse d’images."><meta property="og:type" content="website">
+  <link rel="canonical" href="https://flamendo.github.io/github-portfolio/"><link rel="alternate" hreflang="fr" href="https://flamendo.github.io/github-portfolio/"><link rel="alternate" hreflang="en" href="https://flamendo.github.io/github-portfolio/en.html"><link rel="alternate" hreflang="x-default" href="https://flamendo.github.io/github-portfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f0e7'/%3E%3Cpath d='M2 24Q7 7 12 16T22 12T30 8' fill='none' stroke='%23c53220' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./topographie.css"><link rel="stylesheet" href="./sentier.css"><script defer src="./sentier.js"></script><script defer src="./mesure.js"></script>
 
-  <style>
-    :root {
-      --bg: #ffffff;
-      --text: #121212;
-      --muted: #6b7280;
-      --card: #f7f7f7;
-      --accent: #3b82f6; /* change la couleur d'accent ici */
-      --radius: 16px;
-      --maxw: 920px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b0c0f;
-        --text: #e5e7eb;
-        --muted: #9ca3af;
-        --card: #12151b;
-        --accent: #60a5fa;
-      }
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 12px 0 8px;
-      position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-      z-index: 10;
-    }
-    nav a { margin-left: 16px; font-weight: 500; color: var(--text); opacity: .8; }
-    nav a:hover { opacity: 1; }
-    .hero {
-      display: grid; grid-template-columns: 1fr; gap: 18px; padding: 36px 0 18px;
-    }
-    .title { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; margin: 0; }
-    .subtitle { color: var(--muted); margin: 4px 0 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .chip { padding: 6px 10px; border-radius: 999px; background: var(--card); font-size: 14px; }
-    section { padding: 28px 0; }
-    .section-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
-    .grid {
-      display: grid; gap: 14px;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    }
-    .card {
-      background: var(--card); border-radius: var(--radius); padding: 16px;
-      border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px color-mix(in srgb, var(--text) 10%, transparent); }
-    .card h3 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0 0 10px; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
-    .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .item { display: grid; gap: 4px; padding: 12px; border-radius: var(--radius); background: var(--card);
-            border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
-    .muted { color: var(--muted); }
-    footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
-
-    /* larges écrans */
-    @media (min-width: 860px) {
-      .hero { grid-template-columns: 1.25fr .75fr; align-items: center; }
-    }
-  </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div><strong>Paco Lardy-Nugues</strong></div>
-      <nav>
-        <a href="#projets">Projets</a>
-        <a href="#experience">Expérience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" id="top">
-        <div>
-        <h1 class="title">Ingénieur en mathématiques appliquées, Traitement du signal & imagerie</h1>
-        <p class="subtitle">
-        Alliant rigueur mathématique et créativité logicielle, je conçois des solutions
-        en traitement du signal et m’implique avec enthousiasme dans des projets concrets
-        à fort impact. Toujours prêt à relever de nouveaux défis techniques.
-        </p>
-        <div class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">C / C++</span>
-            <span class="chip">Matlab</span>
-            <span class="chip">Powershell / Bash</span>
-            <span class="chip">Git & CI/CD</span>
-        </div>
-        </div>
-
-        <div class="item">
-          <div class="muted">Actu</div>
-          <div>Disponible à partir de <strong>septembre 2025</strong>. Ouvert R&D signal / fusion de capteurs / imagerie.</div>
-          <div class="muted">CV : <a href="./assets/CV.pdf">télécharger</a> — GitHub : <a href="https://github.com/flamendO">flamendO</a></div>
-        </div>
-      </section>
-
-      <section id="projets">
-        <h2 class="section-title">Projets sélectionnés</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Analyse Biométrique des Ailes d'Abeilles</h3>
-            <p>Développement d’un algorithme de traitement d’image pour détecter 8 points caractéristiques sur les ailes d’abeilles, afin d’estimer leur appartenance à la sous-espèce abeille noire. Conception d’un outil simple d’utilisation pour les apiculteurs et export des résultats au format Excel.</p>
-            <div class="tags">
-              <span class="tag">Traitement image</span><span class="tag">Segmentation</span><span class="tag">Python</span>
-            </div>
-            <p><a href="https://github.com/flamendO/biometric_analysis_of_bees">Repo</a> · <a href="https://github.com/flamendO/biometric_analysis_of_bees/wiki/Page-Principale">Docs</a></p>
-          </article>
-
-        <article class="card">
-        <h3>TOBASHI — Remote Administration Tool éducatif</h3>
-        <p>Développement d’un outil Python permettant de gérer plusieurs connexions distantes,
-            transférer des fichiers et étendre les fonctionnalités via un serveur VPS ou local.
-            Conçu dans un cadre éducatif pour illustrer les concepts de réseau, de persistance
-            et d’administration à distance.</p>
-        <div class="tags">
-            <span class="tag">Python</span><span class="tag">Sockets</span><span class="tag">Réseaux</span><span class="tag">Cybersécurité</span>
-        </div>
-        <p><a href="https://github.com/flamendO/TOBASHI-">Repo</a></p>
-        </article>
-
-
-        <article class="card">
-        <h3>Python Assembler — Analyseur et parseur d’assembleur Python</h3>
-        <p>Projet académique visant à implémenter en C et Python un assembleur 
-            capable d’analyser, valider et parser des fichiers en langage assembleur Python 
-            à l’aide d’expressions régulières et de grammaires EBNF.</p>
-        <div class="tags">
-            <span class="tag">C</span><span class="tag">Python</span><span class="tag">Analyse syntaxique</span><span class="tag">EBNF</span>
-        </div>
-        <p><a href="https://github.com/flamendO/Python-Assembler">Repo</a></p>
-        </article>
-
-        </div>
-      </section>
-
-      <section id="experience">
-        <h2 class="section-title">Expérience</h2>
-        <div class="row">
-        <div class="item">
-        <div><strong>Michelin</strong> — Stagiaire R&D (2025)</div>
-        <div class="muted">
-            Conception et validation de méthodes d’estimation d’attitude de véhicules 
-            à partir de données inertielles et GNSS, intégrées dans un environnement de simulation.
-        </div>
-        <ul class="muted" style="margin: 6px 0 0; padding-left: 18px;">
-            <li>Fusion de capteurs et traitement du signal</li>
-            <li>Filtres de Kalman, méthodes d’optimisation (descente de gradient, line search)</li>
-            <li>Validation sur simulations et données réelles</li>
-            <li>Développement logiciel pour ViGrade (CI/CD)</li>
-        </ul>
-        </div>
-
-        <div class="item">
-        <div><strong>Limagrain Europe</strong> — Stagiaire R&D (2024)</div>
-        <div class="muted">
-            Application de modèles de Machine Learning pour la détection de motifs liés au phénomène de verse
-            sur images aériennes acquises par drone dans le cadre d’essais de sélection variétale de maïs.
-        </div>
-        <ul class="muted" style="margin: 6px 0 0; padding-left: 18px;">
-            <li>Analyse et prétraitement d’images RGB et de cartes d’altitude (DSM) issues de relevés drones</li>
-            <li>Développement et entraînement de modèles de segmentation d’images</li>
-            <li>Évaluation et comparaison des performances avec métriques quantitatives et données de référence terrain</li>
-        </ul>
-        </div>
-
-        </div>
-      </section>
-
-      <section id="contact">
-        <h2 class="section-title">Contact</h2>
-        <div class="item">
-          <div>📧 flamendO@proton.me</div>
-          <div>🔗 <a href="https://github.com/flamendO">GitHub</a> · <a href="https://www.linkedin.com/in/paco-lardy-nugues-a92470253">LinkedIn</a></div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      © <span id="y"></span> Paco Lardy-Nugues
-    </footer>
-  </div>
-
-  <script>
-    // année dynamique
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#main">Aller au contenu</a>
+<header><div class="mast"><a class="brand" href="#top"><span class="mark" aria-hidden="true">∿</span>Paco Lardy-Nugues</a>
+<nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#experience">Parcours</a><a href="#contact">Contact ↗</a></nav><div aria-label="Langue" class="languages"><a aria-current="page" href="./index.html" hreflang="fr" lang="fr">FR</a><a href="./en.html" hreflang="en" lang="en">EN</a></div></div></header>
+<main id="main" tabindex="-1">
+<figure class="atlas" aria-hidden="true"><div class="viewport"><img class="still" src="./topographie.webp" alt=""><canvas></canvas></div><figcaption><span class="plate">Fig. 01</span><i></i><span class="caption">Relief synthétique</span></figcaption></figure>
+<section class="chapter hero" data-scene="terrain" data-caption="Relief synthétique" id="parcours">
+<div class="copy"><p class="eyebrow">Ingénieur indépendant <b> / </b> Python &amp; C++</p>
+<h1>Du signal<br>au réel.</h1>
+<p class="lead">Je développe des logiciels pour lire des mesures, simuler un mouvement et comprendre ce qu’une image révèle.</p>
+<div class="actions"><a class="primary" href="#projets">Découvrir mon travail ↓</a><a href="#contact">Contact ↗</a></div></div></section>
+<section id="projets" class="chapter" data-scene="signal" data-caption="Signal synthétique"><div class="copy"><p class="eyebrow">Mission en cours · Analyse de données</p><h2>Lire les mesures d’un essai.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Essai machine</li><li>Zones détectées</li><li>Courbes</li></ul><p class="lead">Après un essai, comment lire ce que la machine a enregistré ?</p><p>Je développe un logiciel de post-traitement et de visualisation des données machine. Mon travail porte sur le passage des mesures enregistrées à des courbes que l’on peut examiner après l’essai.</p><dl class="case-steps"><dt>Repérer les zones de l’essai</dt><dd>Une fois l’essai machine chargé, le logiciel analyse le run et en détecte automatiquement les différentes zones. Elles servent de point de départ au dépouillement.</dd><dt>Choisir son traitement</dt><dd>L’utilisateur compose son propre post-traitement et l’applique aux mesures. Il choisit comment représenter ses données et retrouve ses figures dans un tableau de bord.</dd><dt>Ajuster un modèle</dt><dd>S’il cherche une description mathématique du comportement observé, il peut ajuster un modèle aux mesures et examiner le résultat avec les courbes de l’essai.</dd></dl><a class="text-link" href="#contact">Discuter d’un besoin similaire ↗</a></div></section>
+<section id="mouvement" class="chapter" data-scene="motion" data-caption="Trajectoire de démonstration"><div class="copy"><p class="eyebrow">Mission en cours · Simulation</p><h2>Préparer un mouvement sur banc.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Mouvement</li><li>Modèle physique</li><li>Simulation</li></ul><p class="lead">Avant le passage sur banc, il faut définir le mouvement que l’on veut tester.</p><p>Je travaille sur un logiciel de conception et de simulation d’animations pour banc d’essais. Il permet de représenter le mouvement prévu et de le suivre au fil de la séquence.</p><dl class="case-steps"><dt>Décrire le mouvement</dt><dd>L’utilisateur crée une animation qui décrit le mouvement qu’il souhaite faire exécuter au banc. Cette séquence est le point de départ de la simulation.</dd><dt>Observer la réponse simulée</dt><dd>Un modèle physique simule la séquence. L’utilisateur peut ainsi examiner le comportement attendu de la machine avant un essai.</dd><dt>Reprendre les résultats</dt><dd>Les résultats de simulation peuvent ensuite être repris dans le logiciel de post-traitement. L’utilisateur retrouve ainsi son environnement d’analyse pour explorer ce que produit le mouvement choisi.</dd></dl><a class="text-link" href="#contact">Discuter d’un besoin similaire ↗</a></div></section>
+<section id="route" class="chapter" data-scene="road" data-caption="Route de synthèse"><div class="copy"><p class="eyebrow">Simulation véhicule · Stage R&amp;D · 2025</p><h2>Du GPS à la route.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Points GPS</li><li>Route reconstruite</li><li>ViCRT</li></ul><p class="lead">Pour rejouer un trajet dans un simulateur, il faut passer de positions GPS à une route que le modèle véhicule peut parcourir.</p><p>Pendant mon stage, j’ai développé un logiciel qui construit un jumeau numérique de la route à partir de données GPS enregistrées. La route générée sert de support à la simulation d’un modèle véhicule sous ViCRT.</p><div class="links"><a href="https://www.malt.fr/profile/pacolardynugues">Parler de simulation ↗</a></div></div></section>
+<section id="black-bees" class="chapter" data-scene="wing" data-caption="Aile schématique"><div class="copy"><p class="eyebrow">Black Bees · Imagerie scientifique · Projet d’équipe</p><h2>Mesurer une aile.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Aile scannée</li><li>Nervures</li><li>Export Excel</li></ul><p class="lead">Comment rendre les mesures biométriques d’ailes d’abeilles exploitables par les apiculteurs ?</p><p>Notre équipe a conçu un outil qui isole les ailes scannées, repère leurs nervures et exporte les mesures dans Excel. J’ai travaillé sur l’interface pour qu’elle reste utilisable pendant l’analyse d’un scan. Le calcul s’exécute en arrière-plan et un indicateur montre son avancement. J’ai aussi documenté l’utilisation de l’outil.</p><div class="links"><a href="https://github.com/flamendO/biometric_analysis_of_bees">Dépôt ↗</a><a href="https://github.com/flamendO/biometric_analysis_of_bees/commit/011c061dce4ca8e2e14f01bfa9eeab5b288f5a88">Ma contribution ↗</a><a href="https://github.com/flamendO/biometric_analysis_of_bees/wiki/Page-Principale">Documentation ↗</a></div></div></section>
+<section id="landscape" class="chapter" data-scene="landscape" data-caption="Étude de relief"><div class="copy"><p class="eyebrow">Landscape Prediction · Vision par ordinateur · Projet personnel</p><h2>Reconnaître un paysage.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Photographie</li><li>TensorFlow</li><li>Paysage</li></ul><p class="lead">Comment reconnaître une forêt, une route ou la mer à partir d’une photographie ?</p><p>J’ai constitué un jeu d’images et entraîné un réseau de neurones avec TensorFlow pour distinguer cinq catégories de paysages. Le notebook public présente la préparation des données, l’entraînement et un exemple de prédiction.</p><div class="links"><a href="https://github.com/flamendO/Landscape-Prediction/blob/main/main.ipynb">Voir le notebook ↗</a><a href="https://github.com/flamendO/Landscape-Prediction/tree/main/Landscapes_images">Jeu d’images ↗</a></div></div></section>
+<section id="assembler" class="chapter" data-scene="code" data-caption="Séquence d’instructions"><div class="copy"><p class="eyebrow">Python Assembler · Développement en C · Projet académique en binôme</p><h2>Lire des instructions.</h2><ul class="project-flow" aria-label="Repères du projet"><li>Texte</li><li>Lexèmes</li><li>Syntaxe</li></ul><p class="lead">Avant d’interpréter un fichier d’assembleur Python, il faut en reconnaître les instructions et vérifier leur syntaxe.</p><p>En binôme, j’ai développé en C les étapes qui transforment le texte en instructions vérifiables. L’analyseur de motifs et l’analyseur lexical reconnaissent les éléments du texte, puis le parseur vérifie leur agencement. Le dépôt présente ces trois étapes, les fichiers d’exemple et les fonctions de test.</p><div class="links"><a href="https://github.com/flamendO/Python-Assembler">Code source ↗</a><a href="https://github.com/flamendO/Python-Assembler/tree/main/tests">Tests ↗</a></div></div></section>
+<section id="cybersecurite" class="chapter" data-scene="radio"><div class="copy"><p class="eyebrow">Cybersécurité · Projets personnels</p><h2>À qui fait-on confiance ?</h2><ul class="project-flow" aria-label="Repères du projet"><li>TOBASHI</li><li>PortaLhOsT</li></ul><p class="lead">Un ordinateur distant et un portail Wi-Fi posent la même question : comment reconnaître son interlocuteur ?</p><dl class="case-steps"><dt>TOBASHI</dt><dd>Projet personnel autour d’un cheval de Troie d’accès à distance. Le dépôt réunit un programme côté poste et un composant serveur sous Linux. Il illustre le risque que représente une prise de contrôle à distance.</dd><dt>PortaLhOsT</dt><dd>Projet personnel autour des faux points d’accès Wi-Fi et des portails captifs personnalisables. L’apparence familière d’une page de connexion y soulève une question de sécurité pour l’utilisateur.</dd></dl><div class="links"><a href="https://github.com/flamendO">Mon profil GitHub ↗</a></div></div></section>
+<section class="chapter career" data-caption="Strates de papier" data-scene="paper" id="experience"><div class="copy"><h2>Expériences<em>.</em></h2><p>En traitement du signal, je m’intéresse à ce qu’on peut estimer à partir de mesures bruitées. Une méthode que je connais est le filtrage de Kalman, qui combine la prédiction d’un modèle et les mesures successives des capteurs.</p><article class="job"><img alt="Michelin" class="org-logo" height="40" src="./marques/michelin.svg" width="110"/><div><p class="date">Depuis septembre 2025</p><p>Michelin Motorsport</p></div><div><h3>Ingénieur performance pneumatique · Indépendant</h3><p>Je développe en Python et en C++ des outils qui automatisent le traitement des mesures d’essais. L’ingénieur peut ensuite examiner un signal sur la partie de l’essai qui l’intéresse. Je contribue au développement de TameTire, le modèle de pneumatique de Michelin. Je travaille sur les équations qui décrivent le comportement du pneu et je participe à leur validation en comparant les simulations aux mesures d’essais.</p><h4>Mesures sur banc et outils Python/C++</h4><p>Je travaille sur deux moments de l’essai : préparer un mouvement avec un modèle physique, puis explorer les mesures enregistrées et ajuster un modèle.</p><a class="job-link" href="#projets">Analyse des essais ↗</a><a class="job-link" href="#mouvement">Simulation sur banc ↗</a></div></article><article class="job"><img alt="Michelin" class="org-logo" height="40" src="./marques/michelin.svg" width="110"/><div><p class="date">Mars — septembre 2025</p><p>Michelin</p></div><div><h3>Ingénieur R&amp;D · Stage</h3><p>Comment retrouver l’orientation d’un véhicule à partir de ses capteurs ? J’ai développé des algorithmes de fusion de données qui combinent les signaux d’une centrale inertielle (IMU) et ceux du positionnement par satellite (GNSS). J’ai vérifié les estimations sur des données simulées, puis sur des mesures d’essais.</p><h4>Estimation d’attitude et simulation</h4><p>À partir de trajectoires GPS enregistrées, j’ai développé un logiciel qui reconstruit la route pour la parcourir avec un modèle véhicule sous ViCRT.</p><a class="job-link" href="#route">Jumeau de route ↗</a></div></article><article class="job"><img alt="Limagrain" class="org-logo" height="40" src="./marques/limagrain.svg" width="110"/><div><p class="date">Mai — septembre 2024</p><p>Limagrain Europe</p></div><div><h3>Ingénieur R&amp;D · Stage</h3><p>J’ai combiné images de drone et modèles de surface pour entraîner des modèles de segmentation du maïs couché. J’ai comparé les détections aux observations de terrain.</p><h4>Du survol à l’observation terrain</h4><p>J’ai appris à évaluer une segmentation au-delà de son apparence sur l’image. Pour comparer les modèles, j’ai utilisé des indicateurs quantitatifs et les observations faites dans les parcelles.</p></div></article><div class="job education"><h3>Formation</h3><article class="school-entry"><img class="org-logo school-logo" src="./marques/phelma.png" width="300" height="300" alt="Grenoble INP – Phelma, UGA"/><div><p class="school-date">2023 – 2025</p><h4>Diplôme d’ingénieur · Filière SICOM</h4><p>À Grenoble, j’ai étudié comment acquérir un signal, en extraire une information et la transmettre. La filière Signal, image, communication, multimédia est commune à Phelma et Ense³.</p><p>Pendant mon stage de fin d’études, j’ai croisé mesures inertielles et données GNSS pour estimer l’orientation d’un véhicule, puis confronté ces estimations aux essais.</p><a class="job-link" href="#route">Découvrir le projet de reconstruction de route ↗</a></div></article><article class="school-entry"><img class="org-logo school-logo" src="./marques/tokyo-tech.png" width="250" height="247" alt="Tokyo Institute of Technology"/><div><p class="school-date">Septembre 2024 – février 2025</p><h4>Échange universitaire · Tokyo Tech / Science Tokyo</h4><p>À Tokyo, j’ai approfondi le traitement du signal et de l’image, ainsi que l’intelligence artificielle et la science des données. Mon semestre portait aussi sur les télécommunications, de l’analyse de l’information à sa transmission.</p></div></article></div></div></section>
+<section id="contact" class="chapter contact" data-scene="contact" data-caption="Le fil rouge"><div class="copy"><p class="eyebrow">Contact</p><h2>Parlons de votre projet.</h2><p>Décrivez-moi la tâche, les personnes qui l’exécutent et le résultat attendu. J’interviens à distance sur des missions courtes.</p><div class="actions"><a class="primary" href="mailto:paco.lardy-nugues@outlook.fr">paco.lardy-nugues@outlook.fr ↗</a><a class="line" href="https://www.malt.fr/profile/pacolardynugues">Échanger sur Malt ↗</a></div></div></section></main>
+<footer><div class="notice">Démonstration illustrative réalisée sur des données synthétiques. Elle présente des compétences techniques générales et ne reproduit aucun outil, modèle ou résultat confidentiel.</div>
+<div class="foot-links"><span>Paco Lardy-Nugues</span><a href="https://github.com/flamendO">GitHub ↗</a><a href="https://github.com/flamendO/TOBASHI-">TOBASHI ↗</a><a href="https://www.linkedin.com/in/paco-lardy-nugues-a92470253">LinkedIn ↗</a><a href="#top">Haut de page ↑</a></div></footer></body></html>

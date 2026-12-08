@@ -1,0 +1,98 @@
+/* The document remains the native reading view. Only the enhanced trail pins the scene. */
+body:not(.on-trail) .atlas { display:none; }
+body:not(.on-trail) .copy { width:min(90%,49rem); max-width:none; margin-inline:auto; }
+body:not(.on-trail) .chapter { min-height:0; padding-block:clamp(2rem,4vw,4rem); }
+body:not(.on-trail) .hero { min-height:55svh; }
+body:not(.on-trail) .chapter { scroll-margin-top:var(--nav-height,var(--mast)); }
+.case-steps { margin:1.2rem 0; }
+.case-steps dt { font-weight:650; margin-top:.85rem; }
+.case-steps dd { margin:.2rem 0 0; line-height:1.55; color:var(--soft); }
+.reading-toggle { min-height:40px; background:transparent; color:var(--ink); border:1px solid var(--line); padding:.25rem .8rem; border-radius:2rem; cursor:pointer; font:inherit; font-size:.8rem; }
+.on-trail .atlas { display:block; position:sticky; top:var(--nav-height); width:100%; height:calc(100svh - var(--nav-height)); margin:0 0 calc(var(--nav-height) - 100svh); overflow:hidden; background:#b9cccc; }
+.on-trail .atlas .viewport,.summits { width:100%; height:100%; position:absolute; inset:0; }
+.on-trail .atlas .viewport { background:#b9cccc; }
+.on-trail .atlas .still,.on-trail .atlas figcaption { display:none; }
+.on-trail .chapter { position:relative; height:115svh; min-height:0; padding:0; pointer-events:none; scroll-margin-top:var(--nav-height); }
+.on-trail .chapter:last-child { height:calc(100svh - var(--nav-height)); }
+.on-trail .chapter .copy { display:none; }
+.on-trail footer { background:var(--paper); }
+.trail-sign { position:absolute; transform-origin:50% 40%; width:clamp(18rem,30vw,28rem); padding:clamp(1rem,2.1vw,2rem); color:#272c24; background:#f7efdc; border-top:3px solid #aa4630; border-radius:1px; box-shadow:2px 3px 0 #b6a486,4px 9px 14px #38433224; pointer-events:auto; }
+.trail-sign::after { content:""; position:absolute; left:15%; top:100%; width:6px; height:1.8rem; background:#7c6a50; box-shadow:2px 0 #b6a486; }
+.trail-sign[inert] { pointer-events:none; }
+.trail-sign h1,.trail-sign h2 { font-size:clamp(2rem,3.8vw,4.6rem); font-weight:640; letter-spacing:-.06em; line-height:.97; margin:.27em 0; }
+.trail-sign button + button { margin-left:.9rem; }
+.trail-sign .sign-kicker { font: .72rem/1.35 Consolas, monospace; color:#634b39; }
+.sign-intro { font-size:clamp(.9rem,1.14vw,1.16rem); line-height:1.42; }
+.trail-sign button,.close-notes { border:0; background:transparent; padding:.35rem 0; color:#873323; font:600 .88rem/1.3 "Segoe UI",sans-serif; text-decoration:underline; text-underline-offset:.25em; min-height:42px; cursor:pointer; }
+.trail-controls { position:absolute; z-index:80; display:flex; align-items:center; gap:.7rem; bottom:1rem; left:50%; transform:translateX(-50%); padding:.2rem .4rem .2rem .9rem; pointer-events:auto; background:#f7efdf; color:#34382c; box-shadow:0 2px 8px #34433733; border-radius:2rem; }
+.trail-controls span { font:.71rem/1 Consolas,monospace; white-space:nowrap; }
+.distance { width:clamp(2rem,7vw,7rem); height:2px; background:#c5bda9; }
+.distance i { display:block; height:100%; background:#b24730; }
+.trail-controls button { width:2.55rem; height:2.55rem; border:0; border-radius:50%; color:#36382e; background:transparent; cursor:pointer; font-size:1.1rem; }
+.trail-controls button:hover:enabled { background:#e5ddc8; }
+.trail-controls button:disabled { opacity:.4; cursor:default; }
+.trail-notes { background:var(--paper); color:var(--ink); width:min(93vw,45rem); max-height:87svh; padding:0; border:1px solid var(--line); overscroll-behavior:contain; }
+.trail-notes::backdrop { background:#25372fb3; backdrop-filter:blur(12px); }
+.trail-notes .close-notes { position:sticky; inset-block-start:0; width:100%; padding:.8rem 1.5rem; text-align:right; background:var(--paper); border-bottom:1px solid var(--line); }
+.notebook { padding:clamp(1.25rem,3.7vw,3rem); }
+.notebook .copy { margin:0; width:100%; max-width:none; }
+.notebook h2 { font-size:clamp(2.4rem,4.1vw,4.1rem); }
+@media(max-width:740px){
+  .mast { grid-template-columns:1fr auto auto; }
+  .reading-toggle { grid-column:2; grid-row:1; min-height:32px; }
+  .languages { grid-column:3; }
+  .trail-sign { width:min(68vw,20rem); padding:.85rem 1rem .5rem; }
+  .trail-sign h1,.trail-sign h2 { font-size:clamp(1.75rem,6.6vw,2.7rem); }
+  .sign-intro { font-size:.88rem; }
+  .trail-sign .sign-kicker { font-size:.65rem; }
+  .trail-controls { bottom:.65rem; }
+}
+@media print {
+ .atlas,.reading-toggle,.trail-notes {display:none!important;}
+ .on-trail .chapter {height:auto;min-height:0;display:block;padding:1rem;}
+ .on-trail .chapter .copy {display:block;width:auto;}
+}
+
+/* Field annotation attached to the specimen's position in the scene. */
+.specimen-tag { position:absolute; z-index:75; pointer-events:none; padding:.46rem .75rem; border:1px solid #e8d8a6; box-shadow:3px 3px 0 #333c30; background:#243c34; color:#fff1b7; font:600 .86rem/1.3 Consolas, monospace; letter-spacing:.045em; }
+.specimen-tag:not([hidden]) { animation:specimen-caption 3.8s both; }
+.specimen-tag span { display:block; white-space:nowrap; animation:type-caption .65s steps(15,end) both; }
+.specimen-tag::after { content:""; position:absolute; top:100%; left:.8rem; height:.85rem; border-left:1px solid #f1e4b7; transform:skewX(-28deg); }
+@keyframes type-caption { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@keyframes specimen-caption { 0% { opacity:0; } 7%,82% { opacity:1; } 100% { opacity:0; } }
+@media(prefers-reduced-motion:reduce){ .specimen-tag span {animation:none;} .specimen-tag:not([hidden]) {animation:specimen-caption 3.8s steps(1,end) both;} }
+
+.project-flow,.org-strip {display:flex;flex-wrap:wrap;align-items:center;gap:.22rem .5rem;margin:.75rem 0;padding:0;list-style:none}
+.project-flow li {color:#465348;font:600 .76rem/1.5 Consolas,monospace}
+.project-flow li+li:before {content:"/";color:#aa4935;margin-right:.5rem}
+.org-logo {width:6.7rem;height:2.6rem;object-fit:contain;object-position:left center;display:block}
+.job>.org-logo {float:right;margin:0 0 .45rem .8rem}
+.job::after {content:"";display:block;clear:both}
+.org-strip .org-logo {width:4rem;height:1.55rem}
+.job h4 {font-size:1rem;margin:1rem 0 .25rem}
+.job-link {display:inline-flex;align-items:center;min-height:44px;margin-right:1rem;color:#873323;font-size:.88rem}
+.trail-sign .project-flow {margin:.45rem 0 .1rem}
+@media(min-width:741px){.trail-sign h2{font-size:clamp(2rem,3.55vw,4.2rem)}}
+@media(max-width:740px){.trail-sign .project-flow li{font-size:.65rem}.job>.org-logo{width:4.8rem;height:2rem}}
+
+.trail-sign {mask-size:100% 100%;mask-repeat:no-repeat;}
+.trail-sign::after {display:none;}
+.specimen-tag::after {left:var(--leader,.8rem);transform:none;}
+
+.on-trail .viewport {pointer-events:auto;cursor:grab;touch-action:pan-y}
+.atlas.looking,.atlas.looking * {cursor:grabbing!important;user-select:none}
+.look-hint,.center-view {position:absolute;bottom:1.55rem;right:var(--gutter);z-index:81;color:#24342d;background:#f7efdf;border:1px solid #b2ad96;border-radius:2rem;padding:.4rem .8rem;font:.74rem/1.45 Consolas,monospace}
+.look-hint {pointer-events:none}
+.center-view {cursor:pointer;pointer-events:auto;min-height:40px}
+[hidden].center-view,[hidden].look-hint {display:none}
+@media(pointer:coarse){.look-hint {display:none}}
+@media(max-width:740px){.look-hint {display:none}.center-view {bottom:3.85rem;right:1rem}}
+
+.job.education {display:block}
+.school-entry {display:grid;grid-template-columns:6.5rem minmax(0,1fr);align-items:start;gap:1.3rem;padding:1.3rem 0}
+.school-entry + .school-entry {border-top:1px solid var(--line,#c9bfac)}
+.school-entry .school-logo {width:100%;height:auto;max-height:4.2rem;object-position:center}
+.school-entry h4 {margin:.3rem 0 .65rem;font-size:1.2rem;line-height:1.2}
+.school-entry .school-date {margin:0;color:#744332;font: .78rem/1.5 Consolas,monospace}
+.school-entry p+p {margin-top:.6rem}
+@media(max-width:600px){.school-entry{grid-template-columns:minmax(0,1fr);gap:.65rem}.school-entry .school-logo{width:auto;max-width:7rem;max-height:3.2rem;object-position:left}}
